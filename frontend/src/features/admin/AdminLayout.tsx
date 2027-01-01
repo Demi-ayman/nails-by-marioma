@@ -16,6 +16,7 @@ import {
 import { api, buildWhatsAppLink, UserSummary } from '../../shared/api/client';
 import { useI18n } from '../../shared/i18n/I18nContext';
 import { useAuth } from '../auth/AuthContext';
+import { AdminSchedulePanel } from './AdminSchedulePanel';
 
 type AdminTab = 'appointments' | 'clients' | 'payments' | 'settings';
 
@@ -191,16 +192,8 @@ export const AdminLayout: React.FC = () => {
           </div>
         )}
 
-        {/* 1. APPOINTMENTS (Main Page) */}
-        {tab === 'appointments' && (
-          <div className="bg-white rounded-3xl border border-rose-100 p-8 shadow-sm min-h-[75vh] flex flex-col items-center justify-center text-center">
-            <div className="w-16 h-16 rounded-2xl bg-rose-50 text-rose-500 flex items-center justify-center mb-4">
-              <CalendarDays className="w-8 h-8" />
-            </div>
-            <h3 className="text-lg font-extrabold mb-2">{t('appointmentsReadyTitle')}</h3>
-            <p className="text-sm text-rose-900/65 max-w-lg leading-relaxed">{t('appointmentsReadyDesc')}</p>
-          </div>
-        )}
+        {/* 1. APPOINTMENTS (Main Full-Screen Schedule Page) */}
+        {tab === 'appointments' && <AdminSchedulePanel />}
 
         {/* 2. CLIENTS (Live in Step 1) */}
         {tab === 'clients' && (
